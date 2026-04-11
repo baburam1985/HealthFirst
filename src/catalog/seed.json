@@ -1,0 +1,149 @@
+[
+  {
+    "retailerId": "walmart",
+    "gtin": "0000000001001",
+    "name": "Whole Wheat Crackers",
+    "brand": "Great Value",
+    "categoryId": "crackers",
+    "priceUsd": 2.48,
+    "unitSizeG": 454,
+    "ingredients": "whole wheat flour, sunflower oil, sea salt",
+    "allergens": ["wheat"],
+    "nutrition": {
+      "servingSizeG": 30,
+      "calories": 130,
+      "saturatedFatG": 0.5,
+      "sodiumMg": 180,
+      "addedSugarsG": 0,
+      "fiberG": 3,
+      "proteinG": 3
+    },
+    "imageUrl": null
+  },
+  {
+    "retailerId": "walmart",
+    "gtin": "0000000001002",
+    "name": "Buttery Crackers",
+    "brand": "Great Value",
+    "categoryId": "crackers",
+    "priceUsd": 1.97,
+    "unitSizeG": 454,
+    "ingredients": "enriched flour, palm oil, high fructose corn syrup, artificial flavor",
+    "allergens": ["wheat", "milk"],
+    "nutrition": {
+      "servingSizeG": 16,
+      "calories": 80,
+      "saturatedFatG": 1.5,
+      "sodiumMg": 135,
+      "addedSugarsG": 2,
+      "fiberG": 0,
+      "proteinG": 1
+    },
+    "imageUrl": null
+  },
+  {
+    "retailerId": "walmart",
+    "gtin": "0000000001003",
+    "name": "Sea Salt Pita Chips",
+    "brand": "Private Selection",
+    "categoryId": "crackers",
+    "priceUsd": 3.12,
+    "unitSizeG": 227,
+    "ingredients": "pita bread, sunflower oil, sea salt",
+    "allergens": ["wheat"],
+    "nutrition": {
+      "servingSizeG": 28,
+      "calories": 130,
+      "saturatedFatG": 1,
+      "sodiumMg": 240,
+      "addedSugarsG": 0,
+      "fiberG": 2,
+      "proteinG": 3
+    },
+    "imageUrl": null
+  },
+  {
+    "retailerId": "costco",
+    "gtin": "0000000002001",
+    "name": "Organic Almond Milk Unsweetened",
+    "brand": "Kirkland Signature",
+    "categoryId": "plant_milks",
+    "priceUsd": 7.99,
+    "unitSizeG": 3785,
+    "ingredients": "filtered water, organic almonds, sea salt, gellan gum",
+    "allergens": ["tree_nuts"],
+    "nutrition": {
+      "servingSizeG": 240,
+      "calories": 30,
+      "saturatedFatG": 0,
+      "sodiumMg": 170,
+      "addedSugarsG": 0,
+      "fiberG": 1,
+      "proteinG": 1
+    },
+    "imageUrl": null
+  },
+  {
+    "retailerId": "costco",
+    "gtin": "0000000002002",
+    "name": "Vanilla Almond Milk",
+    "brand": "Kirkland Signature",
+    "categoryId": "plant_milks",
+    "priceUsd": 7.49,
+    "unitSizeG": 3785,
+    "ingredients": "filtered water, almonds, cane sugar, natural flavor, gellan gum",
+    "allergens": ["tree_nuts"],
+    "nutrition": {
+      "servingSizeG": 240,
+      "calories": 80,
+      "saturatedFatG": 0,
+      "sodiumMg": 160,
+      "addedSugarsG": 7,
+      "fiberG": 0,
+      "proteinG": 1
+    },
+    "imageUrl": null
+  },
+  {
+    "retailerId": "fred_meyer",
+    "gtin": "0000000003001",
+    "name": "Greek Yogurt Plain Nonfat",
+    "brand": "Simple Truth Organic",
+    "categoryId": "yogurt",
+    "priceUsd": 4.99,
+    "unitSizeG": 907,
+    "ingredients": "cultured pasteurized organic nonfat milk, live and active cultures",
+    "allergens": ["milk"],
+    "nutrition": {
+      "servingSizeG": 170,
+      "calories": 100,
+      "saturatedFatG": 0,
+      "sodiumMg": 65,
+      "addedSugarsG": 0,
+      "fiberG": 0,
+      "proteinG": 17
+    },
+    "imageUrl": null
+  },
+  {
+    "retailerId": "fred_meyer",
+    "gtin": "0000000003002",
+    "name": "Strawberry Greek Yogurt",
+    "brand": "Kroger",
+    "categoryId": "yogurt",
+    "priceUsd": 3.99,
+    "unitSizeG": 680,
+    "ingredients": "nonfat milk, sugar, strawberries, corn starch, natural flavors",
+    "allergens": ["milk"],
+    "nutrition": {
+      "servingSizeG": 170,
+      "calories": 140,
+      "saturatedFatG": 0.5,
+      "sodiumMg": 55,
+      "addedSugarsG": 15,
+      "fiberG": 0,
+      "proteinG": 12
+    },
+    "imageUrl": null
+  }
+]
