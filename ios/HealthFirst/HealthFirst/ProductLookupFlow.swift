@@ -5,6 +5,7 @@ struct ManualProductLookupView: View {
     @State private var rawInput = ""
     @State private var message: String?
     @State private var path = NavigationPath()
+    @State private var isLoading = false
 
     private let catalog = MockCatalogService()
 
@@ -17,9 +18,9 @@ struct ManualProductLookupView: View {
                         .textContentType(.oneTimeCode)
                         .accessibilityIdentifier("gtinField")
                     Button("Look up") {
-                        lookupTapped()
+                        Task { await lookupTapped() }
                     }
-                    .disabled(!canSubmit)
+                    .disabled(!canSubmit || isLoading)
                 } footer: {
                     Text("Manual GTIN/UPC entry is required for MVP when search is unavailable (`spec.md` §6.2).")
                 }
@@ -43,10 +44,36 @@ struct ManualProductLookupView: View {
         return GTIN.isPlausible(digits)
     }
 
-    private func lookupTapped() {
+    private func lookupTapped() async {
         let digits = GTIN.normalizedDigits(rawInput)
         guard GTIN.isPlausible(digits) else {
             message = "Enter between 8 and 14 digits."
+            return
+        }
+
+        if ProductApiConfiguration.usesRemoteRead {
+            isLoading = true
+            defer { isLoading = false }
+            do {
+                let product = try await ProductAPIService.fetchProductSummary(
+                    retailer: retailer,
+                    gtinDigits: digits
+                )
+                message = nil
+                path.append(product)
+            } catch ProductApiClientError.httpError(let status, let code) {
+                if status == 404 {
+                    message =
+                        "Product not found for \(retailer.title) in the preview catalog (\(code ?? "not_found")). Try GTIN 0000000001001 (Walmart seed) or confirm digits."
+                } else {
+                    message = "Preview server returned an error (HTTP \(status)). Try again later."
+                }
+            } catch ProductApiClientError.invalidBaseURL {
+                message = "PRODUCT_API_BASE_URL is misconfigured in the app Info.plist."
+            } catch {
+                message =
+                    "Could not reach the preview product API. Check network and PRODUCT_API_BASE_URL, or try again."
+            }
             return
         }
 

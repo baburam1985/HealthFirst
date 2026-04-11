@@ -17,6 +17,9 @@
 		B10000000000000000000008 /* GTIN.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* GTIN.swift */; };
 		B10000000000000000000010 /* ProductCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000009 /* ProductCatalog.swift */; };
 		B10000000000000000000012 /* ProductLookupFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000011 /* ProductLookupFlow.swift */; };
+		C2A000000000000000000002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C2A000000000000000000001 /* PrivacyInfo.xcprivacy */; };
+		C2A000000000000000000012 /* BetaDataNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2A000000000000000000011 /* BetaDataNotice.swift */; };
+		E10000000000000000000003 /* ProductAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000002 /* ProductAPIService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -30,6 +33,10 @@
 		B10000000000000000000007 /* GTIN.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GTIN.swift; sourceTree = "<group>"; };
 		B10000000000000000000009 /* ProductCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductCatalog.swift; sourceTree = "<group>"; };
 		B10000000000000000000011 /* ProductLookupFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductLookupFlow.swift; sourceTree = "<group>"; };
+		C2A000000000000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C2A000000000000000000011 /* BetaDataNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BetaDataNotice.swift; sourceTree = "<group>"; };
+		E10000000000000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		E10000000000000000000002 /* ProductAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductAPIService.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F6012345678909 /* HealthFirstTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HealthFirstTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1B2C3D4E5F6012345678908 /* HealthFirstTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthFirstTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -66,13 +73,17 @@
 			children = (
 				A1B2C3D4E5F6012345678902 /* HealthFirstApp.swift */,
 				A1B2C3D4E5F6012345678904 /* ContentView.swift */,
+				C2A000000000000000000011 /* BetaDataNotice.swift */,
 				B10000000000000000000003 /* AppRootView.swift */,
 				B10000000000000000000005 /* HomeView.swift */,
 				B10000000000000000000011 /* ProductLookupFlow.swift */,
 				B10000000000000000000009 /* ProductCatalog.swift */,
 				B10000000000000000000007 /* GTIN.swift */,
 				B10000000000000000000001 /* Retailer.swift */,
+				E10000000000000000000002 /* ProductAPIService.swift */,
+				E10000000000000000000001 /* Info.plist */,
 				A1B2C3D4E5F6012345678906 /* Assets.xcassets */,
+				C2A000000000000000000001 /* PrivacyInfo.xcprivacy */,
 			);
 			path = HealthFirst;
 			sourceTree = "<group>";
@@ -175,6 +186,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1B2C3D4E5F6012345678905 /* Assets.xcassets in Resources */,
+				C2A000000000000000000002 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -187,12 +199,14 @@
 			files = (
 				A1B2C3D4E5F6012345678901 /* HealthFirstApp.swift in Sources */,
 				A1B2C3D4E5F6012345678903 /* ContentView.swift in Sources */,
+				C2A000000000000000000012 /* BetaDataNotice.swift in Sources */,
 				B10000000000000000000004 /* AppRootView.swift in Sources */,
 				B10000000000000000000006 /* HomeView.swift in Sources */,
 				B10000000000000000000012 /* ProductLookupFlow.swift in Sources */,
 				B10000000000000000000010 /* ProductCatalog.swift in Sources */,
 				B10000000000000000000008 /* GTIN.swift in Sources */,
 				B10000000000000000000002 /* Retailer.swift in Sources */,
+				E10000000000000000000003 /* ProductAPIService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -348,11 +362,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HealthFirst/Info.plist;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "HealthFirst uses the camera to scan product barcodes while you shop.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -362,7 +378,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 0.9.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.healthfirst.HealthFirst;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -377,10 +393,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
-				ENABLE_PREVIEWS = YES;
+				ENABLE_PREVIEWS = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HealthFirst/Info.plist;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSCameraUsageDescription = "HealthFirst uses the camera to scan product barcodes while you shop.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -390,7 +408,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 0.9.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.healthfirst.HealthFirst;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -404,11 +422,11 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 0.9.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.healthfirst.HealthFirstTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
@@ -422,11 +440,11 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 0.9.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.healthfirst.HealthFirstTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;

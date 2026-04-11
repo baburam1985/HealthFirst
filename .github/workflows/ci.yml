@@ -45,24 +45,22 @@ jobs:
 
   ios-xcodebuild:
     name: iOS (xcodebuild)
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Select Xcode 15.4 when present (iOS 17 SDK + simulators)
-        run: |
-          if [ -d "/Applications/Xcode_15.4.app" ]; then
-            sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer
-          fi
-          xcodebuild -version
-
       - name: Build for iOS Simulator
         working-directory: ios/HealthFirst
         run: |
+          xcodebuild -version
           xcodebuild -project HealthFirst.xcodeproj \
             -scheme HealthFirst \
-            -destination 'generic/platform=iOS Simulator' \
+            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -sdk iphonesimulator \
+            CODE_SIGN_IDENTITY=- \
+            CODE_SIGNING_REQUIRED=NO \
+            DEVELOPMENT_TEAM= \
             build
 
       - name: Run unit tests (iOS Simulator)
@@ -70,5 +68,9 @@ jobs:
         run: |
           xcodebuild -project HealthFirst.xcodeproj \
             -scheme HealthFirst \
-            -destination 'platform=iOS Simulator,name=iPhone 15' \
+            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -sdk iphonesimulator \
+            CODE_SIGN_IDENTITY=- \
+            CODE_SIGNING_REQUIRED=NO \
+            DEVELOPMENT_TEAM= \
             test
