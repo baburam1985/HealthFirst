@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && mkdir -p dist/catalog && cp src/catalog/*.json dist/catalog/",
     "lint": "biome check .",
     "format": "biome format --write .",
     "test": "vitest run",

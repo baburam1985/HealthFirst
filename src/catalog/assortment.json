@@ -1,0 +1,58 @@
+[
+  {
+    "retailerId": "walmart",
+    "gtin": "0000000001001",
+    "categoryId": "crackers",
+    "priceUsd": 2.48,
+    "unitSizeG": 454
+  },
+  {
+    "retailerId": "walmart",
+    "gtin": "0000000001002",
+    "categoryId": "crackers",
+    "priceUsd": 1.97,
+    "unitSizeG": 454
+  },
+  {
+    "retailerId": "walmart",
+    "gtin": "0000000001003",
+    "categoryId": "crackers",
+    "priceUsd": 3.12,
+    "unitSizeG": 227
+  },
+  {
+    "retailerId": "walmart",
+    "gtin": "0000000001004",
+    "categoryId": "popcorn",
+    "priceUsd": 1.12,
+    "unitSizeG": 85
+  },
+  {
+    "retailerId": "costco",
+    "gtin": "0000000002001",
+    "categoryId": "plant_milks",
+    "priceUsd": 7.99,
+    "unitSizeG": 3785
+  },
+  {
+    "retailerId": "costco",
+    "gtin": "0000000002002",
+    "categoryId": "plant_milks",
+    "priceUsd": 7.49,
+    "unitSizeG": 3785
+  },
+  {
+    "retailerId": "fred_meyer",
+    "gtin": "0000000003001",
+    "categoryId": "yogurt",
+    "priceUsd": 4.99,
+    "unitSizeG": 907
+  },
+  {
+    "retailerId": "fred_meyer",
+    "gtin": "0000000003002",
+    "categoryId": "yogurt",
+    "priceUsd": 3.99,
+    "unitSizeG": 680
+  }
+]

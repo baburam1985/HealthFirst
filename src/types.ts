@@ -12,6 +12,29 @@ export interface NutritionFacts {
   proteinG?: number;
 }
 
+/** Canonical product identity + composition keyed by GTIN (spec.md §8). */
+export interface GtinFactRecord {
+  gtin: string;
+  name: string;
+  brand: string;
+  ingredients: string;
+  allergens: string[];
+  nutrition: NutritionFacts;
+  imageUrl: string | null;
+}
+
+/** Retailer assortment / shelf row; joins to {@link GtinFactRecord} on `gtin`. */
+export interface AssortmentRow {
+  retailerId: RetailerId;
+  gtin: string;
+  categoryId: string;
+  priceUsd: number | null;
+  unitSizeG: number;
+  /** Optional shelf label when it differs from canonical `GtinFactRecord` naming. */
+  listingName?: string;
+  listingBrand?: string;
+}
+
 export interface CatalogRow {
   retailerId: RetailerId;
   gtin: string;

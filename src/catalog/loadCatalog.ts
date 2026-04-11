@@ -1,12 +1,22 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { CatalogRow, RetailerId } from "../types.js";
+import type {
+  AssortmentRow,
+  CatalogRow,
+  GtinFactRecord,
+  RetailerId,
+} from "../types.js";
+import { mergeAssortmentWithFacts } from "./mergeCatalog.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const rows = JSON.parse(
-  readFileSync(join(__dirname, "seed.json"), "utf8"),
-) as CatalogRow[];
+const gtinFacts = JSON.parse(
+  readFileSync(join(__dirname, "gtinFacts.json"), "utf8"),
+) as GtinFactRecord[];
+const assortment = JSON.parse(
+  readFileSync(join(__dirname, "assortment.json"), "utf8"),
+) as AssortmentRow[];
+const rows: CatalogRow[] = mergeAssortmentWithFacts(gtinFacts, assortment);
 
 export function listCatalog(): CatalogRow[] {
   return rows;
