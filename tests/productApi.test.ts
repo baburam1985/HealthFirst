@@ -7,8 +7,20 @@ describe("getProductDetail", () => {
     const res = getProductDetail("walmart", "0000000001001");
     expect(res.retailerId).toBe("walmart");
     expect(res.anchor.name).toContain("Whole Wheat");
+    expect(res.alternativesCohort.mode).toBe("leaf");
+    expect(res.alternativesCohort.thinLeaf).toBe(false);
     expect(res.alternatives.best_health.card).not.toBeNull();
+    expect(res.alternatives.best_health.reasonIfEmptyCode).toBeNull();
     expect(res.alternatives.cheapest.card).not.toBeNull();
+  });
+
+  it("expands sparse leaf to parent cohort (popcorn → snacks) per spec §8", () => {
+    const res = getProductDetail("walmart", "0000000001004");
+    expect(res.anchor.categoryId).toBe("popcorn");
+    expect(res.alternativesCohort.mode).toBe("parent_fallback");
+    expect(res.alternativesCohort.parentCategoryId).toBe("snacks");
+    expect(res.alternatives.best_health.card?.name).not.toMatch(/Popcorn/i);
+    expect(res.alternatives.balanced.card).not.toBeNull();
   });
 
   it("rejects unknown retailer", () => {

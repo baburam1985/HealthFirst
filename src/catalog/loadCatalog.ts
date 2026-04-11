@@ -31,3 +31,17 @@ export function listByRetailerCategory(
       r.gtin !== excludeGtin,
   );
 }
+
+export function listByRetailerCategories(
+  retailerId: RetailerId,
+  categoryIds: readonly string[],
+  excludeGtin?: string,
+): CatalogRow[] {
+  const allowed = new Set(categoryIds);
+  return rows.filter(
+    (r) =>
+      r.retailerId === retailerId &&
+      allowed.has(r.categoryId) &&
+      r.gtin !== excludeGtin,
+  );
+}

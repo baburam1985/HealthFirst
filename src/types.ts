@@ -50,9 +50,26 @@ export interface AlternativeCard {
   unitPriceUsdPer100g: number | null;
 }
 
+/** Machine-readable empty / warning reason for alternative slots (API contract hardening). */
+export type AlternativeEmptyReasonCode =
+  | "NO_COMPARABLE_ITEMS"
+  | "ANCHOR_PRICE_UNKNOWN"
+  | "NO_PRICED_ALTERNATIVES"
+  | "QUALITY_FLOOR_RELAXED"
+  | null;
+
 export interface AlternativeSlot {
   card: AlternativeCard | null;
   reasonIfEmpty: string | null;
+  reasonIfEmptyCode: AlternativeEmptyReasonCode;
+}
+
+export interface AlternativesCohortMeta {
+  mode: "leaf" | "parent_fallback";
+  leafCategoryId: string;
+  parentCategoryId: string | null;
+  thinLeaf: boolean;
+  scopeNote: string | null;
 }
 
 export interface ProductDetailResponse {
@@ -60,6 +77,7 @@ export interface ProductDetailResponse {
   gtin: string;
   context: string;
   scoringModelVersion: string;
+  alternativesCohort: AlternativesCohortMeta;
   anchor: {
     name: string;
     brand: string;

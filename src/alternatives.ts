@@ -1,6 +1,7 @@
 import { scoreProduct } from "./scoring.js";
 import type {
   AlternativeCard,
+  AlternativeEmptyReasonCode,
   AlternativeSlot,
   AlternativeSlotKey,
   CatalogRow,
@@ -51,28 +52,50 @@ export function pickAlternatives(
     score: scoreProduct(c, c.categoryId),
   }));
 
-  const empty = (reason: string): AlternativeSlot => ({
+  const empty = (
+    reason: string,
+    code: Exclude<AlternativeEmptyReasonCode, null>,
+  ): AlternativeSlot => ({
     card: null,
     reasonIfEmpty: reason,
+    reasonIfEmptyCode: code,
+  });
+
+  const filled = (card: AlternativeCard): AlternativeSlot => ({
+    card,
+    reasonIfEmpty: null,
+    reasonIfEmptyCode: null,
+  });
+
+  const slot = (
+    card: AlternativeCard | null,
+    reason: string | null,
+    code: AlternativeEmptyReasonCode,
+  ): AlternativeSlot => ({
+    card,
+    reasonIfEmpty: reason,
+    reasonIfEmptyCode: code,
   });
 
   if (scored.length === 0) {
     const msg = "Not enough comparable items in catalog for this retailer.";
     return {
-      best_health: empty(msg),
-      balanced: empty(msg),
-      cheapest: empty(msg),
+      best_health: empty(msg, "NO_COMPARABLE_ITEMS"),
+      balanced: empty(msg, "NO_COMPARABLE_ITEMS"),
+      cheapest: empty(msg, "NO_COMPARABLE_ITEMS"),
     };
   }
 
   const best = scored.reduce((a, b) => (b.score.value > a.score.value ? b : a));
-  const bestCard = toCard(best.row, best.score.value, "best_health");
+  const bestCard = filled(toCard(best.row, best.score.value, "best_health"));
 
   let balancedCard: AlternativeCard | null = null;
   let balancedReason: string | null = null;
+  let balancedCode: AlternativeEmptyReasonCode = null;
   if (anchor.priceUsd == null) {
     balancedReason =
       "Balanced pick needs anchor price; anchor price unknown in seed data.";
+    balancedCode = "ANCHOR_PRICE_UNKNOWN";
   } else {
     const low = anchor.priceUsd * (1 - config.balancedPriceBand);
     const high = anchor.priceUsd * (1 + config.balancedPriceBand);
@@ -99,8 +122,10 @@ export function pickAlternatives(
   const pool = cheapestPool.length > 0 ? cheapestPool : priced;
   let cheapestCard: AlternativeCard | null = null;
   let cheapestReason: string | null = null;
+  let cheapestCode: AlternativeEmptyReasonCode = null;
   if (pool.length === 0) {
     cheapestReason = "No priced alternatives to compare unit economics.";
+    cheapestCode = "NO_PRICED_ALTERNATIVES";
   } else {
     const winner = pool.reduce((a, b) => {
       const ua = unitPricePer100g(a.row);
@@ -114,18 +139,13 @@ export function pickAlternatives(
     if (cheapestPool.length === 0) {
       cheapestReason =
         "No alternatives met the minimum quality floor; showing lowest unit price among priced items with a warning.";
+      cheapestCode = "QUALITY_FLOOR_RELAXED";
     }
   }
 
   return {
-    best_health: { card: bestCard, reasonIfEmpty: null },
-    balanced: {
-      card: balancedCard,
-      reasonIfEmpty: balancedReason,
-    },
-    cheapest: {
-      card: cheapestCard,
-      reasonIfEmpty: cheapestReason,
-    },
+    best_health: bestCard,
+    balanced: slot(balancedCard, balancedReason, balancedCode),
+    cheapest: slot(cheapestCard, cheapestReason, cheapestCode),
   };
 }

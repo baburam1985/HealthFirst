@@ -1,5 +1,6 @@
 import { pickAlternatives } from "./alternatives.js";
-import { findProduct, listByRetailerCategory } from "./catalog/loadCatalog.js";
+import { resolveAlternativeCandidates } from "./catalog/alternativeCohort.js";
+import { findProduct } from "./catalog/loadCatalog.js";
 import { assertValidGtin, normalizeGtin } from "./gtin.js";
 import { scoreProduct } from "./scoring.js";
 import type { ProductDetailResponse, RetailerId } from "./types.js";
@@ -45,7 +46,7 @@ export function getProductDetail(
   }
 
   const anchorScore = scoreProduct(row, row.categoryId);
-  const candidates = listByRetailerCategory(retailer, row.categoryId, row.gtin);
+  const { candidates, cohort } = resolveAlternativeCandidates(retailer, row);
   const alternatives = pickAlternatives(row, anchorScore, candidates);
 
   return {
@@ -53,6 +54,7 @@ export function getProductDetail(
     gtin: row.gtin,
     context: contextCopy(retailer),
     scoringModelVersion: anchorScore.scoringModelVersion,
+    alternativesCohort: cohort,
     anchor: {
       name: row.name,
       brand: row.brand,

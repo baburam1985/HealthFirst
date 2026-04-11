@@ -63,6 +63,27 @@
     "imageUrl": null
   },
   {
+    "retailerId": "walmart",
+    "gtin": "0000000001004",
+    "name": "Movie Theater Butter Popcorn",
+    "brand": "Great Value",
+    "categoryId": "popcorn",
+    "priceUsd": 1.12,
+    "unitSizeG": 85,
+    "ingredients": "popcorn, palm oil, salt, natural and artificial flavor",
+    "allergens": [],
+    "nutrition": {
+      "servingSizeG": 28,
+      "calories": 160,
+      "saturatedFatG": 2.5,
+      "sodiumMg": 310,
+      "addedSugarsG": 0,
+      "fiberG": 3,
+      "proteinG": 2
+    },
+    "imageUrl": null
+  },
+  {
     "retailerId": "costco",
     "gtin": "0000000002001",
     "name": "Organic Almond Milk Unsweetened",
