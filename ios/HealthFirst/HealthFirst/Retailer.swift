@@ -23,6 +23,15 @@ enum Retailer: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Path segment for the read-only product API (`src/server.ts`).
+    var apiRetailerId: String {
+        switch self {
+        case .costco: "costco"
+        case .fredMeyer: "fred_meyer"
+        case .walmart: "walmart"
+        }
+    }
+
     /// Plain-language scope for alternatives and pricing (see `spec.md` §4 honesty rule).
     func alternativesFootnote() -> String {
         switch self {
