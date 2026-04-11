@@ -1,4 +1,12 @@
 node_modules/
 dist/
+
+# Xcode (iOS app under ios/)
+ios/**/*.xcuserstate
+ios/**/xcuserdata/
+ios/**/DerivedData/
+**/build/
+*.ipa
+*.dSYM.zip
 .omc/
 .claude/
