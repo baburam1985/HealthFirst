@@ -63,9 +63,12 @@ jobs:
           xcodebuild -project HealthFirst.xcodeproj \
             -scheme HealthFirst \
             -destination 'generic/platform=iOS Simulator' \
+            -sdk iphonesimulator \
+            CODE_SIGN_STYLE=Manual \
             CODE_SIGN_IDENTITY=- \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
+            DEVELOPMENT_TEAM= \
             build
 
       - name: Run unit tests (iOS Simulator)
@@ -74,7 +77,10 @@ jobs:
           xcodebuild -project HealthFirst.xcodeproj \
             -scheme HealthFirst \
             -destination 'platform=iOS Simulator,name=iPhone 15' \
+            -sdk iphonesimulator \
+            CODE_SIGN_STYLE=Manual \
             CODE_SIGN_IDENTITY=- \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
+            DEVELOPMENT_TEAM= \
             test
