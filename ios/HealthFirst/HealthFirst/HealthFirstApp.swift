@@ -4,7 +4,7 @@ import SwiftUI
 struct HealthFirstApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AppRootView()
         }
     }
 }

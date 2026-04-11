@@ -1,7 +1,9 @@
 import SwiftUI
 
-/// MVP onboarding shell: default retailer choice (Costco, Fred Meyer, Walmart) per repo `spec.md`.
+/// MVP onboarding: default retailer choice (Costco, Fred Meyer, Walmart) per repo `spec.md` §6.1.
 struct ContentView: View {
+    @AppStorage(AppStorageKeys.defaultRetailerRaw) private var defaultRetailerRaw: String = ""
+
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 16) {
@@ -19,37 +21,19 @@ struct ContentView: View {
     private var retailerGrid: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: 12)], spacing: 12) {
             ForEach(Retailer.allCases) { retailer in
-                Label(retailer.title, systemImage: retailer.symbolName)
-                    .frame(maxWidth: .infinity, minHeight: 56)
-                    .padding(.horizontal, 8)
-                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                Button {
+                    defaultRetailerRaw = retailer.rawValue
+                } label: {
+                    Label(retailer.title, systemImage: retailer.symbolName)
+                        .frame(maxWidth: .infinity, minHeight: 56)
+                        .padding(.horizontal, 8)
+                        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("retailerButton.\(retailer.rawValue)")
             }
         }
         .accessibilityIdentifier("retailerGrid")
-    }
-}
-
-enum Retailer: String, CaseIterable, Identifiable {
-    case costco
-    case fredMeyer
-    case walmart
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .costco: "Costco"
-        case .fredMeyer: "Fred Meyer"
-        case .walmart: "Walmart"
-        }
-    }
-
-    var symbolName: String {
-        switch self {
-        case .costco: "cart.fill"
-        case .fredMeyer: "leaf.fill"
-        case .walmart: "building.2.fill"
-        }
     }
 }
 
