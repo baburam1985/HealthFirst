@@ -26,6 +26,11 @@ final class HealthFirstTests: XCTestCase {
         XCTAssertNotNil(product)
         XCTAssertEqual(product?.gtin, MockCatalogService.demoGTIN)
         XCTAssertEqual(product?.alternatives.count, 3)
+        XCTAssertEqual(product?.nutritionPerServing.calories, 130)
+        XCTAssertEqual(product?.nutritionPerServing.sodiumMg, 180)
+        XCTAssertFalse(product?.scoreDrivers.isEmpty ?? true)
+        XCTAssertFalse(product?.interpretationBullets.isEmpty ?? true)
+        XCTAssertFalse(product?.allergenCallouts.isEmpty ?? true)
     }
 
     func testMockCatalogUnknownGTINReturnsNil() {

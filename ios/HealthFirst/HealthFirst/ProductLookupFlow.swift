@@ -63,6 +63,7 @@ struct ManualProductLookupView: View {
 struct ProductDetailView: View {
     let retailer: Retailer
     let product: ProductSummary
+    @State private var scoreInputsExpanded = false
 
     var body: some View {
         List {
@@ -73,23 +74,84 @@ struct ProductDetailView: View {
                 LabeledContent("GTIN", value: product.gtin)
             }
 
-            Section("Health interpretation") {
-                Text("General wellness information, not medical advice.")
-                    .font(.footnote)
+            Section {
+                LabeledContent("Calories", value: "\(product.nutritionPerServing.calories)")
+                LabeledContent("Saturated fat", value: Self.grams(product.nutritionPerServing.saturatedFatGrams))
+                LabeledContent("Sodium", value: "\(product.nutritionPerServing.sodiumMg) mg")
+                LabeledContent("Added sugars", value: Self.grams(product.nutritionPerServing.addedSugarsGrams))
+                LabeledContent("Fiber", value: Self.grams(product.nutritionPerServing.fiberGrams))
+                LabeledContent("Protein", value: Self.grams(product.nutritionPerServing.proteinGrams))
+            } header: {
+                Text("Nutrition (per serving)")
+            } footer: {
+                Text("Values mirror a typical FDA-style panel when available (`spec.md` §6.3).")
                     .foregroundStyle(.secondary)
-                LabeledContent("HealthFirst score") {
-                    Text("\(product.healthScore)/100")
-                        .font(.title3.weight(.semibold))
-                }
-                Text(product.scoreRationale)
-                NavigationLink("Scoring methodology") {
-                    MethodologyView()
-                }
             }
 
             Section("Contents") {
                 Text(product.ingredientsSummary)
-                Text(product.nutritionSummary)
+                if !product.allergenCallouts.isEmpty {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Allergens")
+                            .font(.subheadline.weight(.semibold))
+                        ForEach(product.allergenCallouts, id: \.self) { line in
+                            Text(line)
+                        }
+                    }
+                    .padding(.top, 4)
+                }
+            }
+
+            Section {
+                ForEach(product.interpretationBullets, id: \.self) { bullet in
+                    Label(bullet, systemImage: "text.bubble")
+                        .font(.subheadline)
+                        .foregroundStyle(.primary)
+                }
+            } header: {
+                Text("Health interpretation")
+            } footer: {
+                Text("General wellness information, not medical advice (`spec.md` §7).")
+                    .foregroundStyle(.secondary)
+            }
+
+            Section {
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                    Text("\(product.healthScore)")
+                        .font(.system(size: 44, weight: .bold, design: .rounded))
+                        .accessibilityIdentifier("healthScoreValue")
+                    Text("/ 100")
+                        .font(.title3)
+                        .foregroundStyle(.secondary)
+                    Spacer(minLength: 0)
+                    Text("ScoringModel v1")
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(.quaternary, in: Capsule())
+                        .accessibilityIdentifier("scoringModelBadge")
+                }
+
+                Text(product.scoreRationale)
+                    .font(.body)
+
+                DisclosureGroup(isExpanded: $scoreInputsExpanded) {
+                    ForEach(product.scoreDrivers) { driver in
+                        ScoreDriverRow(driver: driver)
+                    }
+                } label: {
+                    Text("What moved the score")
+                }
+                .accessibilityIdentifier("scoreDriversDisclosure")
+
+                NavigationLink("Scoring methodology") {
+                    MethodologyView()
+                }
+            } header: {
+                Text("HealthFirst score")
+            } footer: {
+                Text("Scores are not comparable to Nutri-Score, Yuka, Fooducate, or other apps—only this model (`spec.md` §7).")
+                    .foregroundStyle(.secondary)
             }
 
             Section("Alternatives (\(retailer.title))") {
@@ -118,6 +180,51 @@ struct ProductDetailView: View {
         .navigationTitle("Details")
         .navigationBarTitleDisplayMode(.inline)
     }
+
+    private static func grams(_ value: Double) -> String {
+        if value == floor(value) {
+            return "\(Int(value)) g"
+        }
+        return String(format: "%.1f g", value)
+    }
+}
+
+private struct ScoreDriverRow: View {
+    let driver: ScoreDriver
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .top, spacing: 8) {
+                Image(systemName: driver.tilt.symbolName)
+                    .foregroundStyle(driver.tilt.accentColor)
+                    .imageScale(.medium)
+                Text(driver.title)
+                    .font(.subheadline.weight(.semibold))
+            }
+            Text(driver.explanation)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+        .padding(.vertical, 4)
+    }
+}
+
+private extension ScoreDriverTilt {
+    var symbolName: String {
+        switch self {
+        case .helps: "arrow.up.circle.fill"
+        case .hurts: "arrow.down.circle.fill"
+        case .neutral: "equal.circle.fill"
+        }
+    }
+
+    var accentColor: Color {
+        switch self {
+        case .helps: .green
+        case .hurts: .orange
+        case .neutral: .secondary
+        }
+    }
 }
 
 private extension AlternativeCard {
@@ -133,18 +240,44 @@ private extension AlternativeCard {
 struct MethodologyView: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 16) {
                 Text("ScoringModel v1")
                     .font(.title2.weight(.semibold))
                 Text(
                     "HealthFirst uses a transparent, versioned model. Inputs emphasize nutrients per serving, ingredient quality heuristics, and category-relative context. This is not medical advice and scores are not comparable to Nutri-Score, Yuka, or Fooducate."
                 )
-                Text("Guardrails: no disease treatment claims; interpretation stays in general wellness language.")
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("What tends to increase the score")
+                        .font(.headline)
+                    BulletLine("Higher fiber and protein vs. peers in the same retailer category.")
+                    BulletLine("Shorter, less ultra-processed ingredient profiles where the rules can observe them.")
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("What tends to decrease the score")
+                        .font(.headline)
+                    BulletLine("High sodium, saturated fat, or added sugars vs. category baselines.")
+                    BulletLine("Sweeteners, fats, and additive proxies flagged by the v1 heuristic list.")
+                }
+                Text("Guardrails: no disease treatment claims; interpretation stays in general wellness language (`spec.md` §7).")
                     .foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
         }
         .navigationTitle("Methodology")
+    }
+}
+
+private struct BulletLine: View {
+    let text: String
+
+    init(_ text: String) { self.text = text }
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            Text("•")
+            Text(text)
+                .font(.subheadline)
+        }
     }
 }
