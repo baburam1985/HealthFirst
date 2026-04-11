@@ -59,6 +59,11 @@ jobs:
 
       - name: Build for iOS Simulator
         working-directory: ios/HealthFirst
+        env:
+          # GitHub-hosted macOS images have no Apple Development team; simulator
+          # builds still require a non-ad-hoc signing identity configuration.
+          CODE_SIGN_IDENTITY: "-"
+          CODE_SIGNING_REQUIRED: "NO"
         run: |
           xcodebuild -project HealthFirst.xcodeproj \
             -scheme HealthFirst \
@@ -67,6 +72,9 @@ jobs:
 
       - name: Run unit tests (iOS Simulator)
         working-directory: ios/HealthFirst
+        env:
+          CODE_SIGN_IDENTITY: "-"
+          CODE_SIGNING_REQUIRED: "NO"
         run: |
           xcodebuild -project HealthFirst.xcodeproj \
             -scheme HealthFirst \
