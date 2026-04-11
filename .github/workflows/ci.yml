@@ -42,3 +42,31 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  ios-xcodebuild:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode (iOS simulators preinstalled on runner)
+        run: sudo xcode-select -s /Applications/Xcode_16.2.app/Contents/Developer
+
+      - name: Build and test (iOS Simulator)
+        run: |
+          set -euo pipefail
+          cd ios/HealthFirst
+          xcodebuild -version
+          xcrun simctl list runtimes available | head -20
+          xcodebuild \
+            -project HealthFirst.xcodeproj \
+            -scheme HealthFirst \
+            -destination 'platform=iOS Simulator,name=iPhone 16,OS=18.2' \
+            -configuration Debug \
+            build
+          xcodebuild \
+            -project HealthFirst.xcodeproj \
+            -scheme HealthFirst \
+            -destination 'platform=iOS Simulator,name=iPhone 16,OS=18.2' \
+            -configuration Debug \
+            test
