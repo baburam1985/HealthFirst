@@ -11,6 +11,7 @@ struct ContentView: View {
                     .font(.largeTitle.weight(.semibold))
                 Text("Choose your default retailer to get started.")
                     .foregroundStyle(.secondary)
+                BetaDataNotice()
                 retailerGrid
             }
             .padding()
