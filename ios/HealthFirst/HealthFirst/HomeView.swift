@@ -10,6 +10,12 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    BetaDataNotice()
+                        .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+                        .listRowBackground(Color.clear)
+                }
+
                 Section("Store") {
                     LabeledContent("Default retailer") {
                         Text(retailer.title)
