@@ -15,6 +15,31 @@ struct AlternativeCard: Hashable, Identifiable {
     var priceNote: String
 }
 
+/// Key nutrients for the product detail nutrition table (`spec.md` §6.3).
+struct NutritionPerServing: Hashable, Sendable {
+    var calories: Int
+    var saturatedFatGrams: Double
+    var sodiumMg: Int
+    var addedSugarsGrams: Double
+    var fiberGrams: Double
+    var proteinGrams: Double
+}
+
+enum ScoreDriverTilt: String, Hashable, Sendable {
+    case helps
+    case hurts
+    case neutral
+}
+
+/// One line item explaining how an input moved the composite score (`spec.md` §6.3).
+struct ScoreDriver: Hashable, Identifiable, Sendable {
+    var id: String { key }
+    var key: String
+    var title: String
+    var explanation: String
+    var tilt: ScoreDriverTilt
+}
+
 struct ProductSummary: Hashable, Identifiable {
     var id: String { gtin }
     var gtin: String
@@ -23,8 +48,11 @@ struct ProductSummary: Hashable, Identifiable {
     var packageDescription: String
     var healthScore: Int
     var scoreRationale: String
+    var scoreDrivers: [ScoreDriver]
     var ingredientsSummary: String
-    var nutritionSummary: String
+    var allergenCallouts: [String]
+    var interpretationBullets: [String]
+    var nutritionPerServing: NutritionPerServing
     var alternatives: [AlternativeCard]
 }
 
@@ -45,8 +73,51 @@ struct MockCatalogService: Sendable {
             packageDescription: "12 oz box",
             healthScore: 72,
             scoreRationale: "Solid fiber vs. typical \(scope) crackers; sodium is moderate for the category.",
+            scoreDrivers: [
+                ScoreDriver(
+                    key: "fiber",
+                    title: "Fiber vs. category",
+                    explanation:
+                        "Whole grain base brings fiber above the median for snack crackers modeled for \(scope), which lifts the composite score.",
+                    tilt: .helps
+                ),
+                ScoreDriver(
+                    key: "sodium",
+                    title: "Sodium load",
+                    explanation:
+                        "180mg per serving is moderate for a savory cracker—not a major penalty in ScoringModel v1, but it keeps the score out of the top decile.",
+                    tilt: .neutral
+                ),
+                ScoreDriver(
+                    key: "added_sugars",
+                    title: "Added sugars",
+                    explanation:
+                        "3g added sugars per serving is higher than the lowest-sugar crackers in the same leaf category, which pulls the score down slightly.",
+                    tilt: .hurts
+                ),
+                ScoreDriver(
+                    key: "ingredients",
+                    title: "Ingredient quality",
+                    explanation:
+                        "A short ingredient list without the ultra-processed proxies flagged in ScoringModel v1 reads as a positive signal.",
+                    tilt: .helps
+                )
+            ],
             ingredientsSummary: "Whole grain wheat flour, sunflower oil, sea salt, yeast.",
-            nutritionSummary: "Per serving: 130 kcal, 2g sat fat, 180mg sodium, 3g added sugars, 3g fiber, 2g protein.",
+            allergenCallouts: ["Contains: wheat."],
+            interpretationBullets: [
+                "Higher fiber than many comparable snack crackers in this retailer set.",
+                "Sodium is moderate for a savory cracker—worth watching if your day is already salt-heavy.",
+                "Added sugars are present but stay below typical dessert-snack levels."
+            ],
+            nutritionPerServing: NutritionPerServing(
+                calories: 130,
+                saturatedFatGrams: 2,
+                sodiumMg: 180,
+                addedSugarsGrams: 3,
+                fiberGrams: 3,
+                proteinGrams: 2
+            ),
             alternatives: [
                 AlternativeCard(
                     kind: .healthiest,
