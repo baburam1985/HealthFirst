@@ -42,3 +42,32 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  ios-xcodebuild:
+    name: iOS (xcodebuild)
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Xcode 15.4 (iOS 17.5 SDK + simulators on runner image)
+        run: sudo xcode-select -s /Applications/Xcode_15.4.app/Contents/Developer
+
+      - name: Xcode version
+        run: xcodebuild -version
+
+      - name: Build for iOS Simulator
+        working-directory: ios/HealthFirst
+        run: |
+          xcodebuild -project HealthFirst.xcodeproj \
+            -scheme HealthFirst \
+            -destination 'generic/platform=iOS Simulator' \
+            build
+
+      - name: Run unit tests (iOS Simulator)
+        working-directory: ios/HealthFirst
+        run: |
+          xcodebuild -project HealthFirst.xcodeproj \
+            -scheme HealthFirst \
+            -destination 'platform=iOS Simulator,OS=17.5,name=iPhone 15' \
+            test
