@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// In-app labeling for TestFlight beta (honest data sourcing for preview vs on-device modes).
 struct BetaDataNotice: View {
